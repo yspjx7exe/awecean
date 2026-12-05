@@ -1,0 +1,7 @@
+async function addRank(){if(!/\/fx(\.html)?\/?$/.test(location.pathname))return;const e=document.querySelector("#view");if(!e)return;const c=e.querySelector(".head h1")?.textContent?.trim()||"",i=[...document.querySelectorAll("[data-fx-me-rank]")];if(!c.includes("排行榜")){i.forEach(s=>s.style.display="none");return}if(i.length){i.forEach(s=>s.style.display="");return}let r;try{const s=await fetch("/api/fx/leaderboards",{credentials:"include"});if(!s.ok)return;r=(await s.json()).data}catch{return}const t=r?.me;if(!t)return;const n=s=>s?`第 ${s} 名`:"未上榜",a=document.createElement("div");a.className="card",a.dataset.fxMeRank="1",a.style.marginBottom="16px",a.innerHTML=`<div class="ct"><h2>我的当前排名</h2><span class="hint">收益率 0% 不计入任何榜</span></div>
+    <div class="grid g2 keep2" style="gap:8px">
+      <div class="metric"><span class="k">简单模式 · 天才交易员</span><span class="v sm">${n(t.easy?.genius)}</span></div>
+      <div class="metric"><span class="k">简单模式 · 天台久留美</span><span class="v sm">${n(t.easy?.kurumi)}</span></div>
+      <div class="metric"><span class="k">标准模式 · 天才交易员</span><span class="v sm">${n(t.std?.genius)}</span></div>
+      <div class="metric"><span class="k">标准模式 · 天台久留美</span><span class="v sm">${n(t.std?.kurumi)}</span></div>
+    </div>`,e.insertBefore(a,e.querySelector(".head")?.nextSibling||e.firstChild)}const observer=new MutationObserver(()=>{clearTimeout(addRank.timer),addRank.timer=setTimeout(addRank,80)});observer.observe(document.body,{childList:!0,subtree:!0}),setTimeout(addRank,900);

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Awecean · 记录你真正敬畏的东西</title>
+<meta name="description" content="Awecean 是一个记录敬畏的邀请制社区。敬畏对象、根号12星系、站内信箱、军衔会员与 FX 排行榜。" />
+<style>
+:root{--night:#071a33;--gold:#f4c95d;--paper:#f7f5ef;--muted:#9fb3c8}
+*{box-sizing:border-box}body{margin:0;background:var(--night);color:var(--paper);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.75}
+a{color:inherit}.wrap{max-width:960px;margin:auto;padding:0 22px}
+.hero{padding:72px 0 48px;background:radial-gradient(circle at 72% 18%,#164d8c66,transparent 42%),linear-gradient(160deg,#06152b,#0a2b4f 58%,#071a33)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.04em}.brand img{width:42px;height:42px;border-radius:10px}
+h1{font-size:clamp(38px,7vw,66px);line-height:1.1;margin:44px 0 14px;letter-spacing:-.03em}
+.lead{max-width:680px;color:#dbe7f4;font-size:17px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 17px;border-radius:8px;text-decoration:none;font-size:14px;border:1px solid #ffffff33}
+.btn.main{background:var(--gold);color:#101827;border-color:var(--gold);font-weight:700}.btn.ghost{background:#ffffff0d}
+section{padding:46px 0;border-top:1px solid #ffffff14}h2{font-size:26px;margin:0 0 8px}.sub{color:var(--muted);margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.card{padding:17px;border:1px solid #ffffff1c;border-radius:10px;background:#ffffff08}
+.card h3{margin:0 0 6px;font-size:15px}.card p{margin:0;color:#b9cde0;font-size:13px}
+.shots{display:grid;grid-template-columns:2fr 1fr;gap:12px}.shots img{width:100%;border-radius:9px;border:1px solid #ffffff1f;display:block}
+.support{background:linear-gradient(135deg,#102f54,#281f4e);border:1px solid #ffffff22;border-radius:12px;padding:24px}
+.support h2{margin-top:0}.support p{color:#d7e4f2}.support .url{font-family:ui-monospace,Consolas,monospace;color:var(--gold);word-break:break-all}
+footer{padding:34px 0 48px;color:#8da6bd;font-size:12px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.shots{grid-template-columns:1fr}.hero{padding-top:42px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="brand"><img src="../public/assets/logo.png" alt="Awecean" /> Awecean</div>
+  <h1>记录你真正<br />敬畏的东西。</h1>
+  <p class="lead">一个邀请制的敬畏档案社区。为人物、作品、地点、事件与虚构角色留下档案，也为每个登记用户保留一颗只属于根号12星系的签名星体。</p>
+  <div class="actions">
+    <a class="btn main" href="https://awecean.top">进入 Awecean →</a>
+    <a class="btn ghost" href="https://github.com/yspjx7exe/awecean">GitHub 源码</a>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <section>
+    <h2>这里有什么</h2>
+    <p class="sub">不是信息流，也不是评分站。它更像一本可以一起写下去的敬畏档案。</p>
+    <div class="grid">
+      <div class="card"><h3>敬畏对象</h3><p>用 real / fun 区分真实与虚构，写下简介、名言、标签、别名和图片。</p></div>
+      <div class="card"><h3>根号12星系</h3><p>登记自己的签名星体。普通用户是外围流浪小体，军衔会员是恒星级天体。</p></div>
+      <div class="card"><h3>站内信箱</h3><p>申请码、会员见面礼、管理员来信，可以在站内收藏、回邮和整理。</p></div>
+      <div class="card"><h3>军衔会员</h3><p>更多图片额度、每日根号数、自定义封面、头像框与挂件。</p></div>
+      <div class="card"><h3>FX 排行榜</h3><p>简单 / 标准模式模拟交易。正收益进天才交易员，负收益进天台久留美。</p></div>
+      <div class="card"><h3>设计与性能</h3><p>深钴蓝、月黄与星夜。图片按显示尺寸加载，页面在慢加载时才出现星夜动画。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>看一眼</h2>
+    <div class="shots">
+      <img src="../preview/cover-desktop.png" alt="Awecean 桌面封面" />
+      <img src="../preview/cover-mobile.png" alt="Awecean 手机封面" />
+    </div>
+  </section>
+
+  <section class="support">
+    <h2>支持 Awecean</h2>
+    <p>Awecean 由个人独立维护。服务器、对象存储与开发时间都来自站长自己。如果你愿意让这片海继续存在，可以到爱发电支持：</p>
+    <p class="url"><a href="https://afdian.com/a/qwq000111">https://afdian.com/a/qwq000111</a></p>
+    <p>付款时请在备注中填写你的 <strong>Awecean 用户名</strong>，军衔会通过 Webhook 自动发放。</p>
+  </section>
+</main>
+<footer><div class="wrap">Awecean · 记录敬畏，也记录自己。 · MIT License · <a href="https://awecean.top">awecean.top</a></div></footer>
+</body>
+</html>

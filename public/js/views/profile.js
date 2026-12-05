@@ -1,203 +1,117 @@
-import { api } from '../api.js';
-import { session } from '../state.js';
-import { fmtDate, html, prettyNumber } from '../utils.js';
-import { icon } from '../icons.js';
-import {
-  avatar,
-  emptyState,
-  identityLine,
-  layout,
-  levelPill,
-  objectCard,
-  respectCalendar,
-  roleBadge,
-  roleName,
-  statBlock,
-  userCard,
-} from '../ui.js';
-
-function recordList(records) {
-  if (!records.length) {
-    return emptyState({ title: '还没有敬畏记录', description: '今天的第一次低头，会从这里开始。', iconName: 'heart' });
-  }
-  return html`<div class="record-list">
-    ${records.map((record) => {
-      const date = record.date ? record.date.slice(5).replace('-', '.') : '—';
-      return html`<div class="record-item">
-        <span class="record-item__date"><strong>${date}</strong>${record.date?.slice(0, 4) || ''}</span>
-        <a class="record-item__body" href="${record.object ? `/o/${record.object.id}` : '#'}">
+import{api as k}from"../api.js";import{session as C}from"../state.js";import{fmtDate as x,html as s,joinDuration as u,prettyNumber as m}from"../utils.js";import{icon as a}from"../icons.js";import{avatar as A,emptyState as $,fxTags as S,identityLine as L,layout as N,levelPill as D,objectCard as B,respectCalendar as E,roleBadge as R,roleName as g,statBlock as v,userCard as T}from"../ui.js";function I(o){return o.length?s`<div class="record-list">
+    ${o.map(i=>{const n=i.date?i.date.slice(5).replace("-","."):"—";return s`<div class="record-item">
+        <span class="record-item__date"><strong>${n}</strong>${i.date?.slice(0,4)||""}</span>
+        <a class="record-item__body" href="${i.object?`/o/${i.object.id}`:"#"}">
           <span class="record-item__thumb">
-            ${record.object?.mainImage ? html`<img src="${record.object.mainImage}" alt="" loading="lazy" />` : ''}
+            ${i.object?.mainImage?s`<img src="${i.object.mainImage}" alt="" loading="lazy" />`:""}
           </span>
           <span class="record-item__text">
-            <strong>${record.object?.name || '已下架的对象'}</strong>
-            <small>${record.object?.owner?.username ? `由 ${record.object.owner.username} 创建` : '敬畏记录'}</small>
+            <strong>${i.object?.name||"已下架的对象"}</strong>
+            <small>${i.object?.owner?.username?`由 ${i.object.owner.username} 创建`:"敬畏记录"}</small>
           </span>
-          <span class="record-item__action">${record.createdAt ? new Date(record.createdAt).toLocaleTimeString('zh-CN', { timeZone: 'Asia/Shanghai', hour: '2-digit', minute: '2-digit' }) : ''} ${icon('chevron-right', { size: 13 })}</span>
+          <span class="record-item__action">${i.createdAt?new Date(i.createdAt).toLocaleTimeString("zh-CN",{timeZone:"Asia/Shanghai",hour:"2-digit",minute:"2-digit"}):""} ${a("chevron-right",{size:13})}</span>
         </a>
-      </div>`;
-    })}
-  </div>`;
-}
-
-function connectionGrid(users, viewerId, emptyTitle, emptyDesc) {
-  if (!users.length) {
-    return emptyState({ title: emptyTitle, description: emptyDesc, iconName: 'users' });
-  }
-  return html`<div class="people-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-    ${users.map((user) => userCard(user, { viewerId }))}
-  </div>`;
-}
-
-export async function profileView({ params, query }) {
-  const data = await api.get(`/api/users/${encodeURIComponent(params.username)}`);
-  const target = data.user;
-  const me = session.me;
-  const viewer = me.user;
-  const isSelf = target.id === viewer.id;
-  const isVisible = target.recordsVisible;
-  const tabKeys = ['records', 'objects', 'following', 'followers'];
-  const activeTab = tabKeys.includes(query.tab) ? query.tab : 'records';
-  const [year, month, day] = target.createdAt
-    ? new Date(target.createdAt).toLocaleDateString('en-CA', { timeZone: 'Asia/Shanghai' }).split('-')
-    : ['', '', ''];
-
-  const content = html`<div class="profile-page">
-    ${target.banned
-      ? html`<div class="removed-banner">${icon('ban', { size: 16 })}<span>该账号当前处于封禁状态，部分互动已被限制。</span></div>`
-      : ''}
-    <section class="profile-hero">
+      </div>`})}
+  </div>`:$({title:"还没有敬畏记录",description:"今天的第一次敬畏，会从这里开始。",iconName:"heart"})}function _(o,i,n,e){return o.length?s`<div class="people-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+    ${o.map(f=>T(f,{viewerId:i}))}
+  </div>`:$({title:n,description:e,iconName:"users"})}export async function profileView({params:o,query:i}){const n=await k.get(`/api/users/${encodeURIComponent(o.username)}`),e=n.user,f=C.me,c=f.user,r=e.id===c.id,b=e.recordsVisible,t=["records","objects","following","followers"].includes(i.tab)?i.tab:"records",[w,y,q]=e.createdAt?new Date(e.createdAt).toLocaleDateString("en-CA",{timeZone:"Asia/Shanghai"}).split("-"):["","",""],z=s`<div class="profile-page">
+    ${e.banned?s`<div class="removed-banner">${a("ban",{size:16})}<span>该账号当前处于封禁状态，部分互动已被限制。</span></div>`:""}
+    <section class="profile-hero ${e.profileCover?"has-cover":""}">
+      ${e.profileCover?s`<div class="profile-cover">${e.profileCover.type==="video"?s`<video src="${e.profileCover.url}" ${e.profileCover.poster?`poster="${e.profileCover.poster}"`:""} muted loop autoplay playsinline></video>`:s`<img src="${e.profileCover.url}" alt="" />`}</div>`:""}
       <div class="profile-hero__top">
-        <span class="profile-avatar">${avatar(target, 96)}</span>
+        <span class="profile-avatar">${A(e,96)}</span>
         <div class="profile-hero__main">
           <div class="profile-hero__name-row">
-            <h1>${target.username}</h1>
-            ${target.role !== 'user' ? roleBadge(target) : ''}
-            ${levelPill(target.level, { showName: true })}
+            <h1>${e.username}</h1>
+            ${e.role!=="user"?R(e):""}
+            ${e.membership?.active?s`<span class="member-badge"><span class="level-pill__dot"></span>${e.membership.label}</span>`:""}
+            ${S(e)}
+            ${D(e.level,{showName:!0})}
           </div>
-          <p class="profile-hero__signature">${target.signature || '这个人还没有写下签名。'}</p>
+          <p class="profile-hero__signature">${e.signature||"这个人还没有写下签名。"}</p>
           <div class="profile-hero__meta">
-            <span>${icon('calendar', { size: 12 })} ${year} 年 ${Number(month)} 月加入</span>
-            ${target.invitedBy ? html`<span>${icon('user-check', { size: 12 })} 邀请人 ${target.invitedBy}</span>` : ''}
-            ${target.email ? html`<span>${icon('mail', { size: 12 })} ${target.email}</span>` : ''}
+            <span>${a("calendar",{size:12})} ${w} 年 ${Number(y)} 月加入 · 已加入 ${u(e.createdAt)}</span>
+            ${e.invitedBy?s`<span>${a("user-check",{size:12})} 邀请人 ${e.invitedBy}</span>`:""}
+            ${e.membership?.active?s`<span>${a("clock",{size:12})} ${e.membership.permanent?"终身":e.membership.expired?"已到期":`剩余 ${e.membership.daysLeft} 天`}</span>`:""}
           </div>
         </div>
         <div class="profile-hero__actions">
-          ${isSelf
-            ? html`<a class="btn btn--ghost" href="/settings">${icon('settings', { size: 14 })} 编辑资料</a>`
-            : html`<button class="follow-btn ${target.isFollowing ? 'is-following' : ''}" type="button" data-follow="${target.id}">
-                ${icon(target.isFollowing ? 'user-check' : 'user-plus', { size: 15 })}<span>${target.isFollowing ? '已关注' : '关注'}</span>
-              </button>`}
+          ${r?s`<a class="btn btn--ghost" href="/settings">${a("settings",{size:14})} 编辑资料</a>
+                ${r&&(e.membership?.active||c.role!=="user")?s`<a class="btn btn--ghost" href="/galaxy">${a("sparkles",{size:14})} 签名处</a>`:""}
+                <a class="btn btn--ghost" href="/progress">${a("crown",{size:14})} 进步</a>
+                <a class="btn btn--ghost" href="/help">${a("book",{size:14})} 帮助</a>`:c.role==="guest"?s`<span class="guest-badge">游客 · 只读</span><a class="btn btn--ghost btn--tiny" href="/galaxy">${a("sparkles",{size:13})} 根号12星系</a>`:s`<button class="follow-btn ${e.isFollowing?"is-following":""}" type="button" data-follow="${e.id}">
+                  ${a(e.isFollowing?"user-check":"user-plus",{size:15})}<span>${e.isFollowing?"已关注":"关注"}</span>
+                </button>
+                <a class="btn btn--ghost btn--tiny" href="/galaxy">${a("sparkles",{size:13})} 根号12星系</a>`}
         </div>
       </div>
       <div class="profile-stats">
-        ${statBlock(prettyNumber(target.totalRespects), '累计敬畏')}
-        ${statBlock(target.currentStreak, '连续天数')}
-        ${statBlock(target.longestStreak, '最长连续')}
-        ${statBlock(prettyNumber(target.followerCount), '粉丝')}
-        ${statBlock(prettyNumber(target.followingCount), '关注')}
+        ${v(m(e.totalRespects),"累计敬畏")}
+        ${v(e.currentStreak,"连续天数")}
+        ${v(e.longestStreak,"最长连续")}
+        ${v(m(e.followerCount),"粉丝")}
+        ${v(m(e.followingCount),"关注")}
       </div>
     </section>
 
     <div class="profile-body">
       <div>
         <nav class="profile-tabs" aria-label="个人主页内容">
-          <button class="profile-tab ${activeTab === 'records' ? 'is-active' : ''}" type="button" data-profile-tab="records">敬畏记录 <em>${target.recordsVisible ? target.recentRecords.length : '·'}</em></button>
-          <button class="profile-tab ${activeTab === 'objects' ? 'is-active' : ''}" type="button" data-profile-tab="objects">创建的对象 <em>${data.user.createdObjects.length}</em></button>
-          <button class="profile-tab ${activeTab === 'following' ? 'is-active' : ''}" type="button" data-profile-tab="following">关注 <em>${target.followingCount}</em></button>
-          <button class="profile-tab ${activeTab === 'followers' ? 'is-active' : ''}" type="button" data-profile-tab="followers">粉丝 <em>${target.followerCount}</em></button>
+          <button class="profile-tab ${t==="records"?"is-active":""}" type="button" data-profile-tab="records">敬畏记录 <em>${e.recordsVisible?e.recentRecords.length:"·"}</em></button>
+          <button class="profile-tab ${t==="objects"?"is-active":""}" type="button" data-profile-tab="objects">创建的对象 <em>${n.user.createdObjects.length}</em></button>
+          <button class="profile-tab ${t==="following"?"is-active":""}" type="button" data-profile-tab="following">关注 <em>${e.followingCount}</em></button>
+          <button class="profile-tab ${t==="followers"?"is-active":""}" type="button" data-profile-tab="followers">粉丝 <em>${e.followerCount}</em></button>
         </nav>
 
-        <div data-profile-panel="records" ${activeTab !== 'records' ? 'hidden' : ''}>
-          ${isVisible
-            ? recordList(target.recentRecords)
-            : html`<div class="private-records">
-                ${icon('lock', { size: 22 })}
-                <div>${isSelf ? '你把敬畏记录设为了私密。' : '这个人的敬畏记录是私密的。'}</div>
-                ${isSelf ? html`<a class="text-link" href="/settings#privacy" style="margin-top:8px">去设置中公开记录 ${icon('arrow-right', { size: 13 })}</a>` : ''}
+        <div data-profile-panel="records" ${t!=="records"?"hidden":""}>
+          ${b?I(e.recentRecords):s`<div class="private-records">
+                ${a("lock",{size:22})}
+                <div>${r?"你把敬畏记录设为了私密。":"这个人的敬畏记录是私密的。"}</div>
+                ${r?s`<a class="text-link" href="/settings#privacy" style="margin-top:8px">去设置中公开记录 ${a("arrow-right",{size:13})}</a>`:""}
               </div>`}
         </div>
 
-        <div data-profile-panel="objects" ${activeTab !== 'objects' ? 'hidden' : ''}>
-          ${target.createdObjects.length
-            ? html`<div class="object-grid object-grid--two">${target.createdObjects.map((object) => objectCard(object))}</div>`
-            : emptyState({ title: '还没有创建过敬畏对象', description: isSelf ? '去为你在意的人或象征留一个位置。' : '这个人还没有把谁放到这里。', iconName: 'plus' })}
+        <div data-profile-panel="objects" ${t!=="objects"?"hidden":""}>
+          ${e.createdObjects.length?s`<div class="object-grid object-grid--two">${e.createdObjects.map(p=>B(p))}</div>`:$({title:"还没有创建过敬畏对象",description:r?"去为你在意的人或象征留一个位置。":"这个人还没有把谁放到这里。",iconName:"plus"})}
         </div>
 
-        <div data-profile-panel="following" ${activeTab !== 'following' ? 'hidden' : ''}>
-          ${connectionGrid(target.followingList, viewer.id, '还没有关注任何人', isSelf ? '去寻人页找到你想记住的名字。' : '这个人的关注列表还是空的。')}
+        <div data-profile-panel="following" ${t!=="following"?"hidden":""}>
+          ${_(e.followingList,c.id,"还没有关注任何人",r?"去寻人页找到你想记住的名字。":"这个人的关注列表还是空的。")}
         </div>
 
-        <div data-profile-panel="followers" ${activeTab !== 'followers' ? 'hidden' : ''}>
-          ${connectionGrid(target.followersList, viewer.id, '还没有粉丝', '被看见需要一点时间。')}
+        <div data-profile-panel="followers" ${t!=="followers"?"hidden":""}>
+          ${_(e.followersList,c.id,"还没有粉丝","被看见需要一点时间。")}
         </div>
       </div>
 
       <aside class="profile-side">
         <div class="side-panel">
-          <h3>身份</h3>
-          ${identityLine(target)}
+          <h3>军衔</h3>
+          ${L(e)}
           <div style="margin-top:12px">
-            ${roleName(target.role) !== '成员' ? html`<div class="info-line"><span class="info-line__label">${icon('shield', { size: 14 })} 角色</span><span class="info-line__value">${roleName(target.role)}</span></div>` : ''}
-            <div class="info-line"><span class="info-line__label">${icon('flame', { size: 14 })} 连续敬畏</span><span class="info-line__value">${target.currentStreak} 天</span></div>
-            <div class="info-line"><span class="info-line__label">${icon('clock', { size: 14 })} 连续未敬畏</span><span class="info-line__value">${target.forgetDays} 天</span></div>
-            <div class="info-line"><span class="info-line__label">${icon('heart', { size: 14 })} 累计敬畏</span><span class="info-line__value">${target.totalRespects} 次</span></div>
-            <div class="info-line"><span class="info-line__label">${icon('mail', { size: 14 })} 邮箱</span><span class="info-line__value">${target.email || '未设置'}</span></div>
-            <div class="info-line"><span class="info-line__label">${icon('user-check', { size: 14 })} 邀请人</span><span class="info-line__value">${target.invitedBy || '—'}</span></div>
-            <div class="info-line"><span class="info-line__label">${icon('calendar', { size: 14 })} 加入</span><span class="info-line__value">${fmtDate(target.createdAt, { year: 'numeric', month: '2-digit', day: '2-digit' })}</span></div>
+            ${g(e.role)!=="成员"?s`<div class="info-line"><span class="info-line__label">${a("shield",{size:14})} 角色</span><span class="info-line__value">${g(e.role)}</span></div>`:""}
+            <div class="info-line"><span class="info-line__label">${a("flame",{size:14})} 连续敬畏</span><span class="info-line__value">${e.currentStreak} 天</span></div>
+            <div class="info-line"><span class="info-line__label">${a("clock",{size:14})} 连续未敬畏</span><span class="info-line__value">${e.forgetDays} 天</span></div>
+            <div class="info-line"><span class="info-line__label">${a("heart",{size:14})} 累计敬畏</span><span class="info-line__value">${e.totalRespects} 次</span></div>
+            <div class="info-line"><span class="info-line__label">${a("user-check",{size:14})} 邀请人</span><span class="info-line__value">${e.invitedBy||"—"}</span></div>
+            ${e.membership?.active?s`<div class="info-line"><span class="info-line__label">${a("clock",{size:14})} 军衔时长</span><span class="info-line__value">${e.membership.permanent?"终身":e.membership.expired?"已到期":`${e.membership.daysLeft} 天`}</span></div>`:""}
+            <div class="info-line"><span class="info-line__label">${a("calendar",{size:14})} 加入</span><span class="info-line__value">${x(e.createdAt,{year:"numeric",month:"2-digit",day:"2-digit"})} · ${u(e.createdAt)}</span></div>
           </div>
         </div>
 
-        ${isVisible
-          ? html`<div class="side-panel">
+        ${b?s`<div class="side-panel">
               <h3>敬畏日历</h3>
-              ${respectCalendar(target.calendar, { weeks: 8 })}
+              ${E(e.calendar,{weeks:8})}
               <div class="calendar-legend" style="margin-top:10px">
                 <span><i class="is-on"></i> 已敬畏</span>
                 <span>近 56 天</span>
               </div>
-            </div>`
-          : html`<div class="side-panel">
+            </div>`:s`<div class="side-panel">
               <h3>敬畏日历</h3>
               <p class="field-help">该用户选择不公开自己的记录。</p>
             </div>`}
 
-        <div class="side-panel">
-          <h3>一句话</h3>
-          <p class="serif" style="font-size:15px;line-height:1.9;color:var(--ink-3)">
-            ${isSelf ? '你正在被看见。继续记得，继续低头。' : `你正在看 ${target.username} 的页。留下关注，或者只是安静地路过。`}
-          </p>
-        </div>
       </aside>
     </div>
 
-  </div>`;
-
-  return {
-    title: `${target.username} · Awecean`,
-    active: 'profile',
-    html: layout(content, { me, active: 'profile' }),
-    mount(root) {
-      const tabs = root.querySelectorAll('[data-profile-tab]');
-      const panels = root.querySelectorAll('[data-profile-panel]');
-      tabs.forEach((tab) => {
-        tab.addEventListener('click', () => {
-          tabs.forEach((item) => item.classList.toggle('is-active', item === tab));
-          panels.forEach((panel) => {
-            panel.hidden = panel.dataset.profilePanel !== tab.dataset.profileTab;
-          });
-          window.history.replaceState({}, '', `${window.location.pathname}?tab=${tab.dataset.profileTab}`);
-        });
-      });
-
-      root.querySelector('[data-share-profile]')?.addEventListener('click', async () => {
-        try {
-          await navigator.clipboard.writeText(window.location.href);
-          import('../ui.js').then(({ toast }) => toast('主页链接已复制', 'success'));
-        } catch {
-          import('../ui.js').then(({ toast }) => toast('复制失败，请手动复制地址栏', 'error'));
-        }
-      });
-    },
-  };
-}
+  </div>`;return{title:`${e.username} · Awecean`,active:"profile",html:N(z,{me:f,active:"profile"}),mount(p){const h=p.querySelectorAll("[data-profile-tab]"),j=p.querySelectorAll("[data-profile-panel]");h.forEach(l=>{l.addEventListener("click",()=>{h.forEach(d=>d.classList.toggle("is-active",d===l)),j.forEach(d=>{d.hidden=d.dataset.profilePanel!==l.dataset.profileTab}),window.history.replaceState({},"",`${window.location.pathname}?tab=${l.dataset.profileTab}`)})}),p.querySelector("[data-share-profile]")?.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(window.location.href),import("../ui.js").then(({toast:l})=>l("主页链接已复制","success"))}catch{import("../ui.js").then(({toast:l})=>l("复制失败，请手动复制地址栏","error"))}})}}}

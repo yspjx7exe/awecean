@@ -1,0 +1,1 @@
+(function(){const o=window.fetch.bind(window);window.fetch=function(e,n={}){let t="";try{t=localStorage.getItem("awecean_session_token")||""}catch{}if(!t)return o(e,n);const c=e instanceof Request?e:null,s=new Headers(n.headers||c?.headers||void 0);return s.has("X-Awecean-Session")||s.set("X-Awecean-Session",t),o(e,{...n,headers:s})}})();

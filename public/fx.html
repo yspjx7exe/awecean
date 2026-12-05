@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' https:; font-src 'self' data:">
+<meta name="theme-color" content="#F6F7F9">
+<title>A 币 · 模拟外汇</title>
+<link rel="stylesheet" href="/css/fx.css?v=2.0">
+</head>
+<body>
+<header class="nav">
+<div class="nav-in">
+<div class="brand"><span class="mark" aria-hidden="true"></span><span class="bt long">A 币 · 模拟外汇</span><span class="bt short">A 币 FX</span><a class="back" href="/explore">← 返回站内</a></div>
+<nav class="nav-links" id="navLinks"></nav>
+<div class="clock"><span class="dot" id="dot"></span><b class="num" data-live="rt">--:--:--</b></div>
+<div class="tools">
+<button class="ib" data-act="bank" aria-label="亚洲银行"></button>
+<button class="ib" data-act="pause" aria-label="暂停或继续"></button>
+<button class="ib" data-act="settings" aria-label="设置"></button>
+<button class="ib hamburger" data-act="menu" aria-label="更多"></button>
+</div>
+</div>
+</header>
+<main class="wrap" id="view"></main>
+<div class="spacer"></div>
+<nav class="tabbar" id="tabbar"></nav>
+<div id="modalRoot"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="importFile" accept="application/json" class="sr">
+<script src="/js/session-fetch.js"></script>
+<script src="/js/fx.js?v=2.0"></script>
+<script src="/js/fx-rank.js?v=1"></script>
+</body>
+</html>

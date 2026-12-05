@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob: https:; media-src 'self' blob: https:; frame-src 'self' blob: https:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' https:; font-src 'self' data:">
+<title>根号12星系</title>
+<link rel="icon" href="/assets/logo.png?v=3.0" type="image/png">
+<link rel="stylesheet" href="/css/galaxy.css?v=2.0">
+
+<style id="r12pixelfont">@font-face{font-family:'R12Pixel';src:url('/assets/r12pixel.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}</style>
+</head>
+<body>
+<canvas id="galaxy"></canvas>
+<canvas id="nomadLayer"></canvas>
+
+<div class="topbar">
+  <div class="brand"><span class="mark"></span><b>根号12星系</b><span>R12 / CATALOG</span><a class="back" href="/explore">← 返回站内</a></div>
+  <span class="counter" id="counter"></span>
+  <div class="searchwrap">
+    <span class="ico">/</span>
+    <input id="search" placeholder="检索编号" autocomplete="off">
+    <button class="clear" id="searchClear">×</button>
+    <div class="results" id="results"></div>
+  </div>
+  <button class="btn" id="openBtn"><span class="full">＋ 登记</span><span class="short">＋ 登记</span></button>
+</div>
+
+<div class="viewtools">
+  <button id="resetView">复位</button>
+  <button id="toggleSpin">自转</button>
+  <button id="toggleThin" aria-pressed="false">精简</button>
+  <button id="myStar">定位</button>
+  <button id="openSettings" aria-expanded="false">设置</button>
+</div>
+
+<div id="settings">
+  <div class="sysbar"><span>R12 / RENDER</span><button class="sysx" id="settingsClose">×</button></div>
+  <div class="sysbody" id="perfRows"></div>
+  <div class="foot" id="perfState"></div>
+</div>
+<div id="planets">
+  <div class="sysbar"><span>R12 / PLANETARY SYSTEM</span><button class="sysx" id="planetsClose">×</button></div>
+  <div class="head" id="pStar"></div>
+  <div class="pstage">
+    <canvas id="pOrbit" width="820" height="400"></canvas>
+  </div>
+  <div class="ptitle" id="pCount"></div>
+  <div class="plist" id="pList"></div>
+  <div class="pfoot">
+    <button class="vuser" id="pViewUser">查看用户 →</button>
+    <span class="legend" id="pLegend"></span>
+    <button class="shop" id="pShop">购买行星</button>
+  </div>
+</div>
+
+<div id="nomadPage">
+  <div class="sysbar"><span id="npBar">R12 / INTERSTELLAR OBJECT</span><button class="sysx" id="npClose">×</button></div>
+  <div class="head" id="npHead"></div>
+  <div class="pstage"><canvas id="npCanvas" width="820" height="340"></canvas></div>
+  <div class="ptitle" id="npTitle">REAL-RATE KINEMATICS / 02</div>
+  <div class="sysbody" id="npMeta"></div>
+  <div class="pfoot">
+    <button class="vuser" id="npViewUser">查看用户 →</button>
+    <span class="legend" id="npLegend"></span>
+    <button class="npclose" id="npClose2">关闭</button>
+  </div>
+</div>
+
+<div id="planetDetail">
+  <div class="sysbar"><span id="pdBadge">R12 / PLANET</span><button class="sysx" id="pdX">×</button></div>
+  <div class="sysbody" id="pdMeta"></div>
+  <div class="pdfoot">
+    <button class="pd-close" id="pdClose">关闭</button>
+    <button class="pd-name" id="pdName">命名 →</button>
+  </div>
+</div>
+
+<div id="nameDlg">
+  <div class="sysbar"><span id="ndTitle">R12 / NAME</span><button class="sysx" id="ndClose">×</button></div>
+  <div class="sysbody">
+    <div class="nd-label" id="ndLabel">名称</div>
+    <input class="nd-input" id="ndInput" maxlength="24" autocomplete="off" spellcheck="false">
+    <div class="nd-hint" id="ndHint"></div>
+    <div class="nd-actions">
+      <button class="nd-skip" id="ndSkip">留空 / 跳过</button>
+      <button class="nd-ok" id="ndOk">确定</button>
+    </div>
+  </div>
+</div>
+
+<div id="tip"><img id="tipImg" alt=""><div class="t"><b id="tipName"></b><s id="tipSub"></s></div></div>
+<div id="zoomLayer"></div>
+<div id="closeup"><button class="cu-close" id="cuClose">×</button><div class="cu" id="cuInner"></div></div>
+
+<div id="detail">
+  <div class="sysbar"><span id="dBadge"></span><button class="sysx" id="detailClose">×</button></div>
+  <div class="sysbody" id="dMeta"></div>
+</div>
+
+<div class="mask" id="mask">
+  <div class="sheet">
+   <div class="sheet-body">
+    <div class="head">
+      <h2>登记一颗星</h2>
+      <span class="code">R12 / ENTRY</span>
+      <button class="x" id="closeBtn">×</button>
+    </div>
+
+    <div class="sec" id="secImage">
+      <label class="title">01 / 图片</label>
+      <div class="row" style="margin-bottom:9px">
+        <label class="filebtn">选择图片<input type="file" id="file" accept="image/*"></label>
+        <button class="btn ghost" id="clearPhoto">清除</button>
+        <span class="mini" id="compressInfo">未选择图片</span>
+      </div>
+      <div class="stage" id="stage">
+        <img id="photoPreview" alt="" style="display:none">
+        <canvas id="doodle"></canvas>
+      </div>
+    </div>
+
+    <div class="sec">
+      <label class="title" id="signTitle">02 / 笔迹</label>
+      <div class="tabs" id="signTabs">
+        <button id="tabPen" class="on">手写</button>
+        <button id="tabType">输入文字</button>
+      </div>
+      <div id="penArea">
+        <div class="penbox">
+          <canvas id="pen"></canvas>
+        </div>
+      </div>
+      <div id="typeArea" style="display:none">
+        <input class="typed" id="typedInput" maxlength="18" placeholder="输入文字">
+        <div class="fontbar" id="fontbar"></div>
+        <img id="typedPreview" alt="">
+      </div>
+    </div>
+
+    <div class="sec">
+      <label class="title" id="colorTitle">03 / 颜色</label>
+      <div class="swatches" id="swatches"></div>
+      <div class="row" style="margin-top:10px">
+        <span class="mini">主色</span><input type="color" id="c1" value="#E6EDF6">
+        <span class="mini">副色</span><input type="color" id="c2" value="#9FB8D6">
+        <label class="mini" style="display:flex;align-items:center;gap:5px;cursor:pointer">
+          <input type="checkbox" id="grad" checked> 渐变
+        </label>
+        <span class="mini" id="gradPresets"></span>
+      </div>
+      <div class="row" id="penTools" style="margin-top:9px">
+        <span class="mini">笔宽</span><input type="range" id="width" min="2" max="14" value="5">
+        <button class="btn ghost" id="undo">撤销</button>
+        <button class="btn ghost" id="clearPen">清空</button>
+      </div>
+    </div>
+
+    <div class="sec">
+      <label class="title" id="nameTitle">04 / 命名</label>
+      <div class="row">
+        <button class="btn ghost" id="nameBtn">命名天体 →</button>
+        <span class="mini" id="namePreview">未命名 · 使用星表编号</span>
+      </div>
+    </div>
+
+   </div>
+    <div class="foot">
+      <button class="btn primary" id="submit">登记</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script src="/js/session-fetch.js"></script>
+<script src="/js/galaxy.js?v=3.0"></script>
+<script type="text/plain" id="fontLicense">
+Fusion Pixel Font
+https://github.com/TakWolf/fusion-pixel-font
+
+Copyright (c) 2022, TakWolf (https://takwolf.com).
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+</script>
+<style>
+.galaxy-choice{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#050912c9;backdrop-filter:blur(5px);font-family:ui-monospace,Menlo,Consolas,monospace;color:#dce6f5}
+.galaxy-choice__panel{width:min(420px,calc(100% - 32px));padding:16px;border:1px solid #36516d;border-radius:8px;background:#0b1421;box-shadow:0 20px 60px #000a}
+.galaxy-choice__bar{display:flex;justify-content:space-between;color:#7f9bb9;font-size:11px;letter-spacing:.08em;border-bottom:1px solid #24384d;padding-bottom:8px}
+.galaxy-choice__bar button{border:0;background:transparent;color:#9fb8d6;font-size:18px;cursor:pointer}
+.galaxy-choice h3{margin:14px 0 5px;font-size:16px;font-weight:500}.galaxy-choice p{margin:0 0 12px;color:#7f9bb9;font-size:11px;line-height:1.6}
+.galaxy-choice__option{display:block;width:100%;margin-top:8px;padding:10px;text-align:left;border:1px solid #2f4a63;border-radius:6px;background:#101d2b;color:#dce6f5;cursor:pointer}
+.galaxy-choice__option strong{display:block;font-size:13px}.galaxy-choice__option small{color:#8ba6c2;font-size:10px}.galaxy-choice__option.is-locked{opacity:.55}
+</style>
+<script type="module" src="/js/galaxy-choice.js"></script>
+</body>
+</html>

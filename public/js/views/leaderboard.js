@@ -1,108 +1,40 @@
-import { api } from '../api.js';
-import { session } from '../state.js';
-import { html } from '../utils.js';
-import {
-  avatar,
-  emptyState,
-  layout,
-  levelPill,
-  objectRow,
-  pageHead,
-  rankRow,
-} from '../ui.js';
-
-const TABS = [
-  { key: 'diligence', label: '最勤奋' },
-  { key: 'objects', label: '形象榜' },
-  { key: 'forget', label: '忘敬畏' },
-];
-
-function diligence(data) {
-  const levels = [5, 4, 3, 2, 1].filter((level) => data.byLevel[level]?.length);
-  if (!levels.length) {
-    return emptyState({ title: '榜单还在等第一个人' });
-  }
-  return html`<div>
-    ${levels.map((level) => {
-      const group = data.byLevel[level];
-      return html`<section class="level-section">
+import{api as c}from"../api.js";import{session as d}from"../state.js";import{html as r}from"../utils.js";import{avatar as p,emptyState as o,layout as v,levelPill as m,objectRow as b,pageHead as g,rankRow as $}from"../ui.js";const i=[{key:"diligence",label:"最勤奋"},{key:"objects",label:"形象榜"},{key:"forget",label:"忘敬畏"}];function f(t){const e=[5,4,3,2,1].filter(a=>t.byLevel[a]?.length);return e.length?r`<div>
+    ${e.map(a=>{const l=t.byLevel[a];return r`<section class="level-section">
         <div class="level-section__head">
-          <h2>L${level}组</h2>
-          <span>${group.length} 人</span>
+          <h2>L${a}组</h2>
+          <span>${l.length} 人</span>
         </div>
         <div class="rank-list">
-          ${group.map((user, i) => rankRow(user, i + 1))}
+          ${l.map((n,s)=>$(n,s+1))}
         </div>
-      </section>`;
-    })}
-  </div>`;
-}
-
-function objects(data) {
-  if (!data.topObjects?.length) {
-    return emptyState({ title: '还没有对象被敬畏' });
-  }
-  return html`<div class="rank-list object-rank-list">
-    <ul>${data.topObjects.map((object, i) => objectRow(object, i + 1))}</ul>
-  </div>`;
-}
-
-function forget(data) {
-  if (!data.forgotten?.length) {
-    return emptyState({ title: '没有人忘记敬畏' });
-  }
-  return html`<div>
+      </section>`})}
+  </div>`:o({title:"榜单还在等第一个人"})}function u(t){return t.topObjects?.length?r`<div class="rank-list object-rank-list">
+    <ul>${t.topObjects.map((e,a)=>b(e,a+1))}</ul>
+  </div>`:o({title:"还没有对象被敬畏"})}function k(t){return t.forgotten?.length?r`<div>
     <p class="board-note">按最长连续未敬畏天数排序。</p>
     <div class="rank-list">
-      ${data.forgotten.map(
-        (user, i) => html`<div class="forget-row">
-          <span class="forget-row__rank">${String(i + 1).padStart(2, '0')}</span>
-          <a class="forget-row__person" href="/u/${encodeURIComponent(user.username)}">
-            ${avatar(user, 38)}
+      ${t.forgotten.map((e,a)=>r`<div class="forget-row">
+          <span class="forget-row__rank">${String(a+1).padStart(2,"0")}</span>
+          <a class="forget-row__person" href="/u/${encodeURIComponent(e.username)}">
+            ${p(e,38)}
             <span class="rank-row__name">
-              <strong>${user.username}</strong>
-              <small>${levelPill(user.level)} ${user.currentStreak ? `连续 ${user.currentStreak} 天` : `${user.forgetDays} 天未敬畏`}</small>
+              <strong>${e.username}</strong>
+              <small>${m(e.level)} ${e.currentStreak?`连续 ${e.currentStreak} 天`:`${e.forgetDays} 天未敬畏`}</small>
             </span>
           </a>
           <span class="forget-row__badge">
-            <strong>${user.longestForgetDays}</strong>
+            <strong>${e.longestForgetDays}</strong>
             <small>最长忘日</small>
           </span>
-        </div>`
-      )}
+        </div>`)}
     </div>
-  </div>`;
-}
-
-export async function leaderboardView({ query }) {
-  const tab = TABS.some((item) => item.key === query.tab) ? query.tab : 'diligence';
-  const data = await api.get('/api/leaderboards');
-  const me = session.me;
-
-  const content = html`<div class="leaderboard">
-    ${pageHead({
-      title: '排行榜',
-      description: '同级排名',
-      center: true,
-    })}
+  </div>`:o({title:"没有人忘记敬畏"})}export async function leaderboardView({query:t}){const e=i.some(s=>s.key===t.tab)?t.tab:"diligence",a=await c.get("/api/leaderboards"),l=d.me,n=r`<div class="leaderboard">
+    ${g({title:"排行榜",description:"同级排名"})}
 
     <nav class="leader-tabs" aria-label="榜单类型">
-      ${TABS.map(
-        (item) => html`<a class="leader-tab ${tab === item.key ? 'is-active' : ''}" href="/leaderboard?tab=${item.key}">${item.label}</a>`
-      )}
+      ${i.map(s=>r`<a class="leader-tab ${e===s.key?"is-active":""}" href="/leaderboard?tab=${s.key}">${s.label}</a>`)}
     </nav>
 
-    ${tab === 'diligence'
-      ? diligence(data)
-      : tab === 'objects'
-        ? objects(data)
-        : forget(data)}
+    ${e==="diligence"?f(a):e==="objects"?u(a):k(a)}
 
-  </div>`;
-
-  return {
-    title: '排行榜 · Awecean',
-    active: 'leaderboard',
-    html: layout(content, { me, active: 'leaderboard' }),
-  };
-}
+  </div>`;return{title:"排行榜 · Awecean",active:"leaderboard",html:v(n,{me:l,active:"leaderboard"})}}

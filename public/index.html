@@ -3,20 +3,25 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#fbfae8" />
+    <meta name="theme-color" content="#f6f7f9" />
     <meta name="color-scheme" content="light" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data: blob: https:; media-src 'self' blob: https:; frame-src 'self' blob: https:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' https:; font-src 'self' data:"
+    />
     <title>Awecean</title>
     <meta
       name="description"
       content="Awecean：发现你敬畏的人、事、物，记录每一次真心。"
     />
-    <link rel="icon" href="/favicon.png" type="image/png" />
-    <link rel="apple-touch-icon" href="/assets/logo.png" />
+    <link rel="icon" href="/assets/logo.png?v=3.0" type="image/png" />
+    <link rel="apple-touch-icon" href="/assets/logo.png?v=3.0" />
     <link rel="stylesheet" href="/css/app.css" />
     <link rel="stylesheet" href="/css/components.css" />
     <link rel="stylesheet" href="/css/extra.css" />
     <link rel="stylesheet" href="/css/theme.css" />
-    <link rel="stylesheet" href="/css/landing.css" />
+    <link rel="stylesheet" href="/css/features.css" />
+    <link rel="stylesheet" href="/css/blue.css" />
     <meta property="og:title" content="Awecean" />
     <meta property="og:description" content="敬畏是一片没有尽头的海。" />
     <meta property="og:type" content="website" />
@@ -24,10 +29,26 @@
   <body>
     <div id="app" class="app-root">
       <div class="boot-screen">
-        <div class="boot-mark">A</div>
-        <div class="boot-line"></div>
-        <p>正在抵达</p>
-      </div>
+  <div class="starry-loader" aria-hidden="true">
+      <svg class="starry-svg" viewBox="0 0 360 360" aria-hidden="true">
+      <g class="starry-bands">
+        <circle class="starry-band starry-band--1" cx="180" cy="180" r="168" pathLength="100" stroke-dasharray="64 36" stroke-dashoffset="-12"/>
+        <circle class="starry-band starry-band--2" cx="180" cy="180" r="142" pathLength="100" stroke-dasharray="38 62" stroke-dashoffset="-58"/>
+        <circle class="starry-band starry-band--3" cx="180" cy="180" r="112" pathLength="100" stroke-dasharray="46 54" stroke-dashoffset="-24"/>
+      </g>
+      <circle class="starry-ring starry-ring--1" cx="180" cy="180" r="56" pathLength="100" stroke-dasharray="38 62" stroke-dashoffset="8"/>
+      <circle class="starry-ring starry-ring--2" cx="180" cy="180" r="78" pathLength="100" stroke-dasharray="52 48" stroke-dashoffset="-22"/>
+      <circle class="starry-ring starry-ring--3" cx="180" cy="180" r="99" pathLength="100" stroke-dasharray="44 56" stroke-dashoffset="-50"/>
+      <circle class="starry-ring starry-ring--4" cx="180" cy="180" r="120" pathLength="100" stroke-dasharray="58 42" stroke-dashoffset="-4"/>
+      <circle class="starry-ring starry-ring--5" cx="180" cy="180" r="139" pathLength="100" stroke-dasharray="30 70" stroke-dashoffset="-72"/>
+      <circle class="starry-ring starry-ring--6" cx="180" cy="180" r="156" pathLength="100" stroke-dasharray="48 52" stroke-dashoffset="-34"/>
+      <circle class="starry-ring starry-ring--7" cx="180" cy="180" r="171" pathLength="100" stroke-dasharray="36 64" stroke-dashoffset="-88"/>
+    </svg>
+    <span class="starry-core"><img src="/assets/logo.png?v=3.0" alt="" /></span>
+    </div>
+  <p>正在抵达</p>
+  <span class="boot-emblem__caption">AWECEAN</span>
+</div>
     </div>
     <div id="toasts" class="toast-stack" aria-live="polite" aria-atomic="true"></div>
     <div id="modal-root"></div>
@@ -35,5 +56,25 @@
       <div class="noscript">Awecean 需要 JavaScript 才能抵达。请在浏览器中启用后重试。</div>
     </noscript>
     <script type="module" src="/js/app.js"></script>
-  </body>
+    <script type="module" src="/js/cover-editor.js"></script>
+    <script type="module" src="/js/settings-extra.js"></script>
+    <script type="module" src="/js/customization-editor.js"></script>
+    <script type="module" src="/js/mail-search.js"></script>
+    <script type="module" src="/js/help-extra.js"></script>
+    <script type="module" src="/js/help-more.js"></script>
+    <script type="module" src="/js/home-extra.js"></script>
+    <script type="module" src="/js/account-extra.js"></script>
+    <script type="module" src="/js/invite-admin.js"></script>
+    <script type="module" src="/js/invite-apply.js"></script>
+    <script type="module" src="/js/admin-search.js"></script>
+    <script type="module" src="/js/object-extra.js"></script>
+    <script type="module" src="/js/create-rules.js"></script>
+    <script type="module" src="/js/avatar-fallback.js"></script>
+    <script type="module" src="/js/video-loop.js"></script>
+    <script type="module" src="/js/admin-root.js"></script>
+    <script type="module" src="/js/cover-slots.js"></script>
+    <script type="module" src="/js/route-loader.js"></script>
+    <script type="module" src="/js/mail-extra.js"></script>
+  <script>setTimeout(function(){var b=document.querySelector('.boot-screen');if(b)b.classList.add('is-visible')},2500)</script>
+</body>
 </html>

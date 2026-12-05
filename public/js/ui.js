@@ -1,132 +1,41 @@
-import {
-  avatarUrl,
-  esc,
-  firstChar,
-  fmtDate,
-  fmtDateTime,
-  html,
-  localDayKey,
-  objectPath,
-  objectTone,
-  prettyNumber,
-  raw,
-  roleName,
-  timeAgo,
-  userPath,
-} from './utils.js';
-import { icon } from './icons.js';
-
-export const NAV_ITEMS = [
-  { key: 'home', href: '/cover', label: '首页', icon: 'home' },
-  { key: 'explore', href: '/explore', label: '发现', icon: 'compass' },
-  { key: 'leaderboard', href: '/leaderboard', label: '排行榜', icon: 'trophy' },
-  { key: 'people', href: '/people', label: '寻人', icon: 'users' },
-];
-
-export function brandMark(size = 'normal') {
-  return html`<span class="brand-mark brand-mark--${size}" aria-hidden="true">
-    <img src="/assets/logo.png" alt="" loading="eager" decoding="async" />
-  </span>`;
-}
-
-export function brand() {
-  return html`<a class="brand" href="/cover" aria-label="Awecean · 返回封面">
+import{avatarUrl as w,esc as z,firstChar as y,html as s,localDayKey as L,objectPath as k,objectTone as v,prettyNumber as f,raw as j,roleName as x,userPath as m}from"./utils.js";import{icon as i}from"./icons.js";function h(e,a){if(!e||!String(e).startsWith("/api/media/"))return e;const t=String(e).includes("?")?"&":"?";return`${e}${t}w=${a}&q=82&v=5`}export const NAV_ITEMS=[{key:"home",href:"/cover",label:"首页",icon:"home"},{key:"explore",href:"/explore",label:"发现",icon:"compass"},{key:"leaderboard",href:"/leaderboard",label:"排行榜",icon:"trophy"},{key:"people",href:"/people",label:"寻人",icon:"users"},{key:"galaxy",href:"/galaxy",label:"根号12星系",icon:"sparkles"},{key:"help",href:"/help",label:"帮助",icon:"book"}];export function brandMark(e="normal"){return s`<span class="brand-mark brand-mark--${e}" aria-hidden="true">
+    <img src="/assets/logo.png?v=3.0" alt="" loading="eager" decoding="async" />
+  </span>`}export function brand(){return s`<a class="brand" href="/cover" aria-label="Awecean · 返回封面">
     ${brandMark()}
     <span class="brand-text"><span class="brand-cn">Awecean</span></span>
-  </a>`;
-}
-
-export function avatar(user, size = 40, extraClass = '') {
-  const name = typeof user === 'string' ? user : user?.username || '用户';
-  const src = typeof user === 'string' ? `/api/avatar?seed=${encodeURIComponent(user)}` : avatarUrl(user);
-  return html`<span class="avatar ${extraClass}" style="--avatar-size:${size}px">
-    <img src="${src}" alt="${name}的头像" width="${size}" height="${size}" loading="lazy" decoding="async" />
-  </span>`;
-}
-
-export function levelPill(level) {
-  return html`<span class="level-pill level-pill--${level}">
-    <span class="level-pill__dot"></span>L${level}
-  </span>`;
-}
-
-export function roleBadge(user) {
-  if (!user) return '';
-  if (user.role === 'owner') {
-    return html`<span class="role-badge role-badge--owner">${icon('crown', { size: 12 })}帝企鹅</span>`;
-  }
-  if (user.role === 'pelican') {
-    return html`<span class="role-badge role-badge--pelican">${icon('shield', { size: 12 })}鹈鹕</span>`;
-  }
-  if (user.role === 'sparrow') {
-    return html`<span class="role-badge role-badge--sparrow">${icon('feather', { size: 12 })}麻雀</span>`;
-  }
-  return '';
-}
-
-export function identityLine(user, { compact = false } = {}) {
-  if (!user) return '';
-  return html`<span class="identity-line">
-    ${levelPill(user.level || 1, { showName: !compact })} ${roleBadge(user)}
-  </span>`;
-}
-
-export function layout(content, { me, active = 'home' } = {}) {
-  const user = me?.user;
-  const admin = me?.permissions?.isAdmin;
-  const sidebarItems = [
-    ...NAV_ITEMS.slice(0, 2),
-    { key: 'create', href: '/create', label: '创建', icon: 'plus' },
-    ...NAV_ITEMS.slice(2),
-    ...(user ? [{ key: 'profile', href: userPath(user), label: '我的', icon: 'user' }] : []),
-    { key: 'settings', href: '/settings', label: '设置', icon: 'settings' },
-    ...(admin ? [{ key: 'admin', href: '/admin', label: '管理台', icon: 'shield' }] : []),
-  ];
-
-  const sidebarNav = sidebarItems.map(
-    (item) => html`<a class="sidebar__link ${active === item.key ? 'is-active' : ''}" href="${item.href}">
-      <span class="sidebar__icon">${icon(item.icon, { size: 18 })}</span>
-      <span>${item.label}</span>
-    </a>`
-  );
-
-  const dockItems = [
-    NAV_ITEMS[0],
-    NAV_ITEMS[1],
-    { key: 'create', href: '/create', label: '创建', icon: 'plus', center: true },
-    NAV_ITEMS[2],
-    {
-      key: 'profile',
-      href: user ? userPath(user) : '/cover',
-      label: '我的',
-      icon: 'user',
-    },
-  ];
-  const mobileNav = dockItems.map(
-    (item) => html`<a class="dock__item ${item.center ? 'dock__item--create' : ''} ${active === item.key || (item.key === 'profile' && active === 'profile') ? 'is-active' : ''}" href="${item.href}">
-      <span class="dock__icon">${icon(item.icon, { size: item.center ? 24 : 21 })}</span>
-      <span class="dock__label">${item.label}</span>
-    </a>`
-  );
-
-  return html`<div class="app-shell">
+  </a>`}export function avatar(e,a=40,t=""){const n=typeof e=="string"?e:e?.username||"用户",l=typeof e=="string"?"/assets/default-avatar.jpg":w(e),r=typeof e=="object"&&a>=34?e?.avatarFrame:null,d=typeof e=="object"&&a>=42?(e?.pendants||[]).slice(0,2):[];return s`<span class="avatar ${t} ${r?"has-frame":""}" style="--avatar-size:${a}px;--frame-x:${typeof e=="object"&&e?.avatarFrameX||0}%;--frame-y:${typeof e=="object"&&e?.avatarFrameY||0}%">
+    <img data-avatar-image="1" src="${h(l,Math.max(48,Math.min(256,Math.round(a*2))))}" alt="${n}的头像" width="${a}" height="${a}" loading="${a<=96?"eager":"lazy"}" decoding="async" />
+    ${r?s`<img class="avatar__frame ${typeof e=="object"&&e?.avatarFrameBehind?"avatar__frame--behind":""}" src="${h(r,256)}" alt="" aria-hidden="true" loading="eager" />`:""}
+    ${d.length?s`<span class="avatar__pendants">${d.map(c=>s`<img class="avatar__pendant" src="${h(c.url,96)}" alt="" aria-hidden="true" loading="eager" style="transform:scale(${c.scale||1})" />`)}</span>`:""}
+  </span>`}export function levelPill(e){return s`<span class="level-pill level-pill--${e}">
+    <span class="level-pill__dot"></span>L${e}
+  </span>`}export function roleBadge(e){return e?e.role==="owner"?s`<span class="role-badge role-badge--owner">${i("crown",{size:12})}帝企鹅</span>`:e.role==="pelican"?s`<span class="role-badge role-badge--pelican">${i("shield",{size:12})}鹈鹕</span>`:e.role==="sparrow"?s`<span class="role-badge role-badge--sparrow">${i("feather",{size:12})}麻雀</span>`:"":""}export function fxTags(e){return!e?.showFxTags||!Array.isArray(e.fxTags)||!e.fxTags.length?"":s`${e.fxTags.map(a=>s`<span class="fx-tag fx-tag--${a.level}" title="${a.label}">${a.label}</span>`)}`}export function identityLine(e,{compact:a=!1}={}){return e?s`<span class="identity-line">
+    ${levelPill(e.level||1,{showName:!a})} ${roleBadge(e)}
+  </span>`:""}export function layout(e,{me:a,active:t="home"}={}){const n=a?.user,l=a?.permissions?.isAdmin,r=n?.role==="guest",d=[...NAV_ITEMS.slice(0,2),...r?[]:[{key:"create",href:"/create",label:"创建",icon:"plus"}],...NAV_ITEMS.slice(2),...n&&!r?[{key:"fx",href:"/fx",label:"A 币 · FX",icon:"chart"}]:[],...n&&!r?[{key:"progress",href:"/progress",label:"进步",icon:"crown"}]:[],...n&&!r?[{key:"profile",href:m(n),label:"我的",icon:"user"}]:[],...r?[]:[{key:"settings",href:"/settings",label:"设置",icon:"settings"}],...l&&!r?[{key:"admin",href:"/admin",label:"管理台",icon:"shield"}]:[]].map(o=>s`<a class="sidebar__link ${t===o.key?"is-active":""}" href="${o.href}">
+      <span class="sidebar__icon">${i(o.icon,{size:18})}</span>
+      <span>${o.label}</span>
+    </a>`),c=(r?[NAV_ITEMS[0],NAV_ITEMS[1],NAV_ITEMS[3],NAV_ITEMS[4],{key:"profile",href:"/auth?mode=login",label:"我的",icon:"user"}]:[NAV_ITEMS[0],NAV_ITEMS[1],{key:"create",href:"/create",label:"创建",icon:"plus",center:!0},NAV_ITEMS[2],{key:"profile",href:n?m(n):"/cover",label:"我的",icon:"user"}]).map(o=>s`<a class="dock__item ${o.center?"dock__item--create":""} ${t===o.key||o.key==="profile"&&t==="profile"?"is-active":""}" href="${o.href}">
+      <span class="dock__icon">${i(o.icon,{size:o.center?24:21})}</span>
+      <span class="dock__label">${o.label}</span>
+    </a>`);return s`<div class="app-shell">
     <aside class="sidebar" aria-label="主要导航">
       <div class="sidebar__brand">${brand()}</div>
-      <nav class="sidebar__nav">${sidebarNav}</nav>
-      ${user
-        ? html`<div class="sidebar__foot">
-            <a class="sidebar__account" href="${userPath(user)}">
-              ${avatar(user, 38)}
-              <span class="sidebar__account-text">
-                <strong>${user.username}</strong>
-                <small>${roleName(user.role)}</small>
-              </span>
-            </a>
-            <button class="sidebar__logout" type="button" data-logout aria-label="退出登录">
-              ${icon('logout', { size: 16 })}
+      <nav class="sidebar__nav">${d}</nav>
+      ${n?s`<div class="sidebar__foot">
+            ${r?s`<span class="sidebar__account">
+                  ${avatar(n,38)}
+                  <span class="sidebar__account-text"><strong>游客</strong><small>游客模式</small></span>
+                </span>`:s`<a class="sidebar__account" href="${m(n)}">
+                  ${avatar(n,38)}
+                  <span class="sidebar__account-text">
+                    <strong>${n.username}</strong>
+                    <small>${x(n.role)}</small>
+                  </span>
+                </a>`}
+            <button class="sidebar__logout" type="button" data-logout aria-label="${r?"退出游客模式":"退出登录"}">
+              ${i("logout",{size:16})}
             </button>
-          </div>`
-        : ''}
+          </div>`:""}
     </aside>
 
     <div class="workbench">
@@ -134,408 +43,132 @@ export function layout(content, { me, active = 'home' } = {}) {
         <div class="topbar__inner">
           <div class="topbar__left">${brand()}</div>
           <form class="topbar__search-form" action="/people" method="get" role="search">
-            ${icon('search', { size: 17 })}
+            ${i("search",{size:17})}
             <input name="q" type="search" placeholder="搜索用户" aria-label="搜索用户" autocomplete="off" />
           </form>
-          <a class="icon-btn topbar__search-mobile" href="/people" aria-label="搜索">${icon('search', { size: 19 })}</a>
+          <a class="icon-btn topbar__search-mobile" href="/people" aria-label="搜索">${i("search",{size:19})}</a>
           <div class="topbar__actions">
-            <a class="topbar__create" href="/create">${icon('plus', { size: 15 })}<span>创建</span></a>
-            ${admin
-              ? html`<a class="icon-btn icon-btn--badge topbar__bell" href="/admin?tab=reports" aria-label="管理台通知">
-                  ${icon('bell', { size: 19 })}
-                  ${me?.inboxCount ? html`<span class="icon-btn__dot">${me.inboxCount > 9 ? '9+' : me.inboxCount}</span>` : ''}
-                </a>`
-              : ''}
-            <a class="icon-btn topbar__settings" href="/settings" aria-label="设置">${icon('settings', { size: 18 })}</a>
-            ${user ? html`<a class="topbar__avatar" href="${userPath(user)}" aria-label="我的主页">${avatar(user, 34)}</a>` : ''}
+            ${r?s`<span class="guest-badge">游客 · 只读</span>`:s`<a class="topbar__create" href="/create">${i("plus",{size:15})}<span>创建</span></a>
+                  <a class="icon-btn icon-btn--badge topbar__mail" href="/mail" aria-label="信箱">
+                    ${i("mail",{size:19})}
+                    ${a?.mailUnread?s`<span class="icon-btn__dot">${a.mailUnread>9?"9+":a.mailUnread}</span>`:""}
+                  </a>
+                  <a class="icon-btn topbar__fx" href="/fx" aria-label="A 币">${i("chart",{size:18})}</a>
+                  <a class="icon-btn topbar__settings" href="/settings" aria-label="设置">${i("settings",{size:18})}</a>
+                  ${n?s`<a class="topbar__avatar" href="${m(n)}" aria-label="我的主页">${avatar(n,34)}</a>`:""}`}
+            ${l&&!r?s`<a class="icon-btn icon-btn--badge topbar__bell" href="/admin?tab=reports" aria-label="管理台通知">
+                  ${i("bell",{size:19})}
+                  ${a?.inboxCount?s`<span class="icon-btn__dot">${a.inboxCount>9?"9+":a.inboxCount}</span>`:""}
+                </a>`:""}
           </div>
         </div>
       </header>
 
-      <main class="page" id="page">${content}</main>
+      <main class="page" id="page">${e}</main>
     </div>
 
-    <nav class="mobile-dock" aria-label="移动端导航">${mobileNav}</nav>
-  </div>`;
-}
-
-function activeLabel(active) {
-  const map = {
-    home: '首页',
-    explore: '探索',
-    leaderboard: '排行榜',
-    people: '寻人',
-    settings: '设置',
-    profile: '个人主页',
-    admin: '管理台',
-    object: '敬畏对象',
-    create: '创建',
-  };
-  return map[active] || 'Awecean';
-}
-
-export function pageHead({ eyebrow = '', title, description = '', actions = '', className = '', center = false }) {
-  return html`<header class="page-head ${center ? 'page-head--center' : ''} ${className}">
+    <nav class="mobile-dock" aria-label="移动端导航">${c}</nav>
+  </div>`}function q(e){return{home:"首页",explore:"探索",leaderboard:"排行榜",people:"寻人",settings:"设置",profile:"个人主页",admin:"管理台",object:"敬畏对象",create:"创建"}[e]||"Awecean"}export function pageHead({eyebrow:e="",title:a,description:t="",actions:n="",className:l="",center:r=!1}){return s`<header class="page-head ${r?"page-head--center":""} ${l}">
     <div class="page-head__text">
-      ${eyebrow ? html`<p class="eyebrow">${eyebrow}</p>` : ''}
-      <h1>${title}</h1>
-      ${description ? html`<p class="page-head__desc">${description}</p>` : ''}
+      ${e?s`<p class="eyebrow">${e}</p>`:""}
+      <h1>${a}</h1>
+      ${t?s`<p class="page-head__desc">${t}</p>`:""}
     </div>
-    ${actions ? html`<div class="page-head__actions">${actions}</div>` : ''}
-  </header>`;
-}
-
-export function sectionHead({ title, sub = '', link = '', linkLabel = '查看全部', className = '' }) {
-  return html`<div class="section-head ${className}">
-    <div><h2>${title}</h2>${sub ? html`<p>${sub}</p>` : ''}</div>
-    ${link ? html`<a class="text-link" href="${link}">${linkLabel}${icon('arrow-right', { size: 15 })}</a>` : ''}
-  </div>`;
-}
-
-export function objectCard(object, { variant = 'default', showOwner = true } = {}) {
-  const hasImage = Boolean(object.mainImage);
-  const [from, to] = objectTone(object.name);
-  return html`<a class="object-card object-card--${variant} ${hasImage ? '' : 'is-text'}" href="${objectPath(object)}" data-object-card>
-    <div class="object-card__media" style="--tone-a:${from};--tone-b:${to}">
-      ${hasImage
-        ? html`<img src="${object.mainImage}" alt="${object.name}" loading="lazy" decoding="async" />`
-        : html`<div class="object-card__texture"><span>${firstChar(object.name)}</span><i></i></div>`}
-      <span class="object-card__badge">${object.weekRespects ? html`本周 ${object.weekRespects}` : html`新近`}</span>
-      ${object.visibility === 'private' ? html`<span class="object-card__private">${icon('lock', { size: 11 })} 私有</span>` : ''}
+    ${n?s`<div class="page-head__actions">${n}</div>`:""}
+  </header>`}export function sectionHead({title:e,sub:a="",link:t="",linkLabel:n="查看全部",className:l=""}){return s`<div class="section-head ${l}">
+    <div><h2>${e}</h2>${a?s`<p>${a}</p>`:""}</div>
+    ${t?s`<a class="text-link" href="${t}">${n}${i("arrow-right",{size:15})}</a>`:""}
+  </div>`}export function objectCard(e,{variant:a="default",showOwner:t=!0}={}){const n=!!e.mainImage,[l,r]=v(e.name);return s`<a class="object-card object-card--${a} ${n?"":"is-text"}" href="${k(e)}" data-object-card>
+    <div class="object-card__media" style="--tone-a:${l};--tone-b:${r}">
+      ${n?s`<img src="${h(e.mainImage,640)}" alt="${e.name}" loading="lazy" decoding="async" />`:s`<div class="object-card__texture"><span>${y(e.name)}</span><i></i></div>`}
+      <span class="object-card__badge">${e.weekRespects?s`本周 ${e.weekRespects}`:s`新近`}</span>
+      ${e.visibility==="private"?s`<span class="object-card__private">${i("lock",{size:11})} 私有</span>`:""}
     </div>
     <div class="object-card__body">
       <div class="object-card__heading">
-        <h3>${object.name}</h3>
-        <span class="object-card__hearts">${icon('heart', { size: 12 })} ${prettyNumber(object.respects)}</span>
+        <h3>${e.name}</h3>
+        <span class="object-card__hearts">${i("heart",{size:12})} ${f(e.respects)}</span>
+      </div>
+      <div class="object-card__tags">
+        <span class="kind-tag kind-tag--${e.kind||"real"}">${e.kind==="fun"?"fun":"real"}</span>
+        ${(e.tags||[]).slice(0,3).map(d=>s`<span class="object-tag">#${d}</span>`)}${(e.tags||[]).length>3?s`<span class="object-tag">…</span>`:""}
       </div>
       <div class="object-card__meta">
-        ${showOwner && object.owner
-          ? html`<span class="object-card__owner">${avatar(object.owner, 18)} ${object.owner.username}</span>`
-          : html`<span>${icon('feather', { size: 12 })} 值得被记住</span>`}
-        <span class="object-card__week">${object.weekRespects ? `本周 +${object.weekRespects}` : '刚刚出现'}</span>
+        ${t&&e.owner?s`<span class="object-card__owner" data-owner-username="${e.owner.username}">${avatar(e.owner,24)} ${e.owner.username}</span>`:s`<span>${i("feather",{size:12})} 值得被记住</span>`}
+        <span class="object-card__week">${e.weekRespects?`本周 +${e.weekRespects}`:"刚刚出现"}</span>
       </div>
     </div>
-  </a>`;
-}
-
-export function objectRow(object, rank) {
-  return html`<li class="object-row">
-    <span class="object-row__rank">${String(rank).padStart(2, '0')}</span>
-    <a class="object-row__link" href="${objectPath(object)}">
-      <span class="object-row__thumb" style="--tone-a:${objectTone(object.name)[0]};--tone-b:${objectTone(object.name)[1]}">
-        ${object.mainImage ? html`<img src="${object.mainImage}" alt="" loading="lazy" />` : firstChar(object.name)}
+  </a>`}export function objectRow(e,a){return s`<li class="object-row">
+    <span class="object-row__rank">${String(a).padStart(2,"0")}</span>
+    <a class="object-row__link" href="${k(e)}">
+      <span class="object-row__thumb" style="--tone-a:${v(e.name)[0]};--tone-b:${v(e.name)[1]}">
+        ${e.mainImage?s`<img src="${e.mainImage}" alt="" loading="lazy" />`:y(e.name)}
       </span>
-      <span class="object-row__text"><strong>${object.name}</strong><small>${object.weekRespects ? `本周 +${object.weekRespects}` : '公开对象'}</small></span>
-      <span class="object-row__count"><strong>${prettyNumber(object.respects)}</strong><small>次</small></span>
-      ${icon('chevron-right', { size: 16 })}
+      <span class="object-row__text"><strong>${e.name}</strong><small>${e.weekRespects?`本周 +${e.weekRespects}`:"公开对象"}</small></span>
+      <span class="object-row__count"><strong>${f(e.respects)}</strong><small>次</small></span>
+      ${i("chevron-right",{size:16})}
     </a>
-  </li>`;
-}
-
-export function userCard(user, { viewerId = null } = {}) {
-  const followed = user.isFollowing;
-  return html`<article class="user-card">
-    <a class="user-card__link" href="${userPath(user)}" aria-label="查看 ${user.username} 的主页">
-      ${avatar(user, 58, 'user-card__avatar')}
+  </li>`}export function userCard(e,{viewerId:a=null}={}){const t=e.isFollowing;return s`<article class="user-card">
+    <a class="user-card__link" href="${m(e)}" aria-label="查看 ${e.username} 的主页">
+      ${avatar(e,58,"user-card__avatar")}
       <div class="user-card__head">
-        <h3>${user.username}</h3>
-        ${identityLine(user, { compact: true })}
+        <h3>${e.username}</h3>
+        ${identityLine(e,{compact:!0})}
+        ${fxTags(e)}
       </div>
-      <p class="user-card__bio">${user.signature || '这个人还没有写下签名。'}</p>
+      <p class="user-card__bio">${e.signature||"这个人还没有写下签名。"}</p>
       <div class="user-card__stats">
-        <span><strong>${prettyNumber(user.totalRespects)}</strong>累计</span>
-        <span><strong>${user.currentStreak}</strong>连续</span>
-        <span><strong>${prettyNumber(user.followerCount)}</strong>粉丝</span>
+        <span><strong>${f(e.totalRespects)}</strong>累计</span>
+        <span><strong>${e.currentStreak}</strong>连续</span>
+        <span><strong>${f(e.followerCount)}</strong>粉丝</span>
       </div>
     </a>
-    ${viewerId && viewerId !== user.id
-      ? html`<button class="follow-btn ${followed ? 'is-following' : ''}" type="button" data-follow="${user.id}">
-          ${icon(followed ? 'user-check' : 'user-plus', { size: 14 })}<span>${followed ? '已关注' : '关注'}</span>
-        </button>`
-      : ''}
-  </article>`;
-}
-
-export function rankRow(user, rank, { metric = 'total' } = {}) {
-  const value =
-    metric === 'forget'
-      ? `${user.longestForgetDays}`
-      : metric === 'level'
-        ? `L${user.level}`
-        : `${prettyNumber(user.totalRespects)}`;
-  return html`<li class="rank-row">
-    <span class="rank-row__no ${rank <= 3 ? `is-top rank-${rank}` : ''}">${String(rank).padStart(2, '0')}</span>
-    <a class="rank-row__person" href="${userPath(user)}">
-      ${avatar(user, 38)}
-      <span class="rank-row__name"><strong>${user.username}</strong><small>${levelPill(user.level)} ${user.currentStreak ? `连续 ${user.currentStreak} 天` : '未连续'}</small></span>
+    ${a&&a!=="guest"&&a!==e.id?s`<button class="follow-btn ${t?"is-following":""}" type="button" data-follow="${e.id}">
+          ${i(t?"user-check":"user-plus",{size:14})}<span>${t?"已关注":"关注"}</span>
+        </button>`:""}
+  </article>`}export function rankRow(e,a,{metric:t="total"}={}){const n=t==="forget"?`${e.longestForgetDays}`:t==="level"?`L${e.level}`:`${f(e.totalRespects)}`;return s`<li class="rank-row">
+    <span class="rank-row__no ${a<=3?`is-top rank-${a}`:""}">${String(a).padStart(2,"0")}</span>
+    <a class="rank-row__person" href="${m(e)}">
+      ${avatar(e,38)}
+      <span class="rank-row__name"><strong>${e.username}</strong><small>${levelPill(e.level)} ${e.currentStreak?`连续 ${e.currentStreak} 天`:"未连续"}</small></span>
     </a>
-    <span class="rank-row__metric"><strong>${value}</strong><small>${metric === 'forget' ? '最长忘日' : metric === 'level' ? '等级' : '次敬畏'}</small></span>
-  </li>`;
-}
-
-export function statBlock(value, label, { accent = false, iconName = '' } = {}) {
-  return html`<div class="stat-block ${accent ? 'is-accent' : ''}">
-    ${iconName ? html`<span class="stat-block__icon">${icon(iconName, { size: 15 })}</span>` : ''}
-    <strong>${value}</strong><span>${label}</span>
-  </div>`;
-}
-
-export function emptyState({ title = '这里什么都没有呀', action = '' }) {
-  return html`<div class="empty-state">
-    <img class="empty-state__image" src="/assets/empty-state.png" alt="${title}" loading="lazy" decoding="async" />
-    ${action || ''}
-  </div>`;
-}
-
-export function loadingState(label = '正在抵达') {
-  return html`<div class="loading-state"><span class="loader-ring"></span><span>${label}</span></div>`;
-}
-
-export function skeletonGrid(count = 6) {
-  return html`<div class="skeleton-grid">${Array.from(
-    { length: count },
-    () => html`<div class="skeleton-card"><div class="skeleton-block"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></div>`
-  )}</div>`;
-}
-
-export function toast(message, type = 'info') {
-  const stack = document.getElementById('toasts');
-  if (!stack) return;
-  const node = document.createElement('div');
-  node.className = `toast toast--${type}`;
-  const iconName = type === 'success' ? 'check' : type === 'error' ? 'alert' : 'info';
-  node.innerHTML = `<span class="toast__icon">${icon(iconName, { size: 16 }).value}</span><span>${esc(message)}</span>`;
-  stack.appendChild(node);
-  requestAnimationFrame(() => node.classList.add('is-visible'));
-  while (stack.children.length > 3) stack.firstElementChild.remove();
-  setTimeout(() => {
-    node.classList.remove('is-visible');
-    setTimeout(() => node.remove(), 300);
-  }, type === 'error' ? 4200 : 3200);
-}
-
-export function followButton(user, { small = false } = {}) {
-  if (!user) return '';
-  return html`<button class="follow-btn ${small ? 'follow-btn--small' : ''} ${user.isFollowing ? 'is-following' : ''}" type="button" data-follow="${user.id}">
-    ${icon(user.isFollowing ? 'user-check' : 'user-plus', { size: 14 })}<span>${user.isFollowing ? '已关注' : '关注'}</span>
-  </button>`;
-}
-
-export function quotePanel(text, author = '', { source = '', compact = false } = {}) {
-  return html`<figure class="quote-panel ${compact ? 'quote-panel--compact' : ''}">
+    <span class="rank-row__metric"><strong>${n}</strong><small>${t==="forget"?"最长忘日":t==="level"?"等级":"次敬畏"}</small></span>
+  </li>`}export function statBlock(e,a,{accent:t=!1,iconName:n=""}={}){return s`<div class="stat-block ${t?"is-accent":""}">
+    ${n?s`<span class="stat-block__icon">${i(n,{size:15})}</span>`:""}
+    <strong>${e}</strong><span>${a}</span>
+  </div>`}export function emptyState({title:e="这里什么都没有呀",action:a=""}){return s`<div class="empty-state">
+    <img class="empty-state__image" src="/assets/empty-state.webp" alt="${e}" loading="lazy" decoding="async" />
+    ${a||""}
+  </div>`}export function loadingState(e="正在抵达"){return s`<div class="loading-state"><span class="loader-ring"></span><span>${e}</span></div>`}export function skeletonGrid(e=6){return s`<div class="skeleton-grid">${Array.from({length:e},()=>s`<div class="skeleton-card"><div class="skeleton-block"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></div>`)}</div>`}export function toast(e,a="info"){const t=document.getElementById("toasts");if(!t)return;const n=document.createElement("div");n.className=`toast toast--${a}`;const l=a==="success"?"check":a==="error"?"alert":"info";for(n.innerHTML=`<span class="toast__icon">${i(l,{size:16}).value}</span><span>${z(e)}</span>`,t.appendChild(n),requestAnimationFrame(()=>n.classList.add("is-visible"));t.children.length>3;)t.firstElementChild.remove();setTimeout(()=>{n.classList.remove("is-visible"),setTimeout(()=>n.remove(),300)},a==="error"?4200:3200)}export function followButton(e,{small:a=!1}={}){return e?s`<button class="follow-btn ${a?"follow-btn--small":""} ${e.isFollowing?"is-following":""}" type="button" data-follow="${e.id}">
+    ${i(e.isFollowing?"user-check":"user-plus",{size:14})}<span>${e.isFollowing?"已关注":"关注"}</span>
+  </button>`:""}export function quotePanel(e,a="",{source:t="",compact:n=!1}={}){return s`<figure class="quote-panel ${n?"quote-panel--compact":""}">
     <span class="quote-panel__mark">“</span>
-    <blockquote>${text}</blockquote>
-    <figcaption><span></span>${author}${source ? html` · ${source}` : ''}</figcaption>
-  </figure>`;
-}
-
-export function progressRing(value, total, { size = 86, label = '' } = {}) {
-  const pct = total > 0 ? Math.min(1, value / total) : 0;
-  const radius = 38;
-  const circumference = 2 * Math.PI * radius;
-  const offset = circumference * (1 - pct);
-  return html`<div class="progress-ring" style="--ring-size:${size}px">
+    <blockquote>${e}</blockquote>
+    <figcaption><span></span>${a}${t?s` · ${t}`:""}</figcaption>
+  </figure>`}export function progressRing(e,a,{size:t=86,label:n=""}={}){const l=a>0?Math.min(1,e/a):0,r=38,d=2*Math.PI*r,c=d*(1-l);return s`<div class="progress-ring" style="--ring-size:${t}px">
     <svg viewBox="0 0 92 92" aria-hidden="true">
-      <circle cx="46" cy="46" r="${radius}" class="progress-ring__track"/>
-      <circle cx="46" cy="46" r="${radius}" class="progress-ring__fill" stroke-dasharray="${circumference}" stroke-dashoffset="${offset}"/>
+      <circle cx="46" cy="46" r="${r}" class="progress-ring__track"/>
+      <circle cx="46" cy="46" r="${r}" class="progress-ring__fill" stroke-dasharray="${d}" stroke-dashoffset="${c}"/>
     </svg>
-    <span class="progress-ring__center"><strong>${value}</strong><small>${label || `/ ${total}`}</small></span>
-  </div>`;
-}
-
-export function respectCalendar(dates = [], { weeks = 10, compact = false } = {}) {
-  const set = new Set(dates);
-  const today = localDayKey();
-  const [year, month, dateNumber] = today.split('-').map(Number);
-  const todayDate = new Date(Date.UTC(year, month - 1, dateNumber));
-  const cells = [];
-  for (let i = weeks * 7 - 1; i >= 0; i -= 1) {
-    const d = new Date(todayDate.getTime() - i * 86400000);
-    const key = d.toISOString().slice(0, 10);
-    cells.push({ key, active: set.has(key), future: false });
-  }
-  return html`<div class="respect-calendar ${compact ? 'is-compact' : ''}" aria-label="敬畏日历">
-    ${cells.map(
-      (cell) => html`<span class="respect-calendar__cell ${cell.active ? 'is-active' : ''} ${cell.future ? 'is-future' : ''}" title="${cell.key}${cell.active ? ' · 已敬畏' : ''}"></span>`
-    )}
-  </div>`;
-}
-
-export function infoLine(label, value, iconName = '') {
-  return html`<div class="info-line">
-    <span class="info-line__label">${iconName ? icon(iconName, { size: 15 }) : ''}${label}</span>
-    <span class="info-line__value">${value || '—'}</span>
-  </div>`;
-}
-
-export function tag(text, tone = '') {
-  return html`<span class="tag ${tone ? `tag--${tone}` : ''}">${text}</span>`;
-}
-
-export function modalShell({ title = '', body, footer = '', wide = false, className = '' }) {
-  return html`<div class="modal-backdrop" data-modal-backdrop>
-    <section class="modal ${wide ? 'modal--wide' : ''} ${className}" role="dialog" aria-modal="true" aria-label="${title || '对话框'}">
+    <span class="progress-ring__center"><strong>${e}</strong><small>${n||`/ ${a}`}</small></span>
+  </div>`}export function respectCalendar(e=[],{weeks:a=10,compact:t=!1}={}){const n=new Set(e),l=L(),[r,d,c]=l.split("-").map(Number),o=new Date(Date.UTC(r,d-1,c)),p=[];for(let $=a*7-1;$>=0;$-=1){const b=new Date(o.getTime()-$*864e5).toISOString().slice(0,10);p.push({key:b,active:n.has(b),future:!1})}return s`<div class="respect-calendar ${t?"is-compact":""}" aria-label="敬畏日历">
+    ${p.map($=>s`<span class="respect-calendar__cell ${$.active?"is-active":""} ${$.future?"is-future":""}" title="${$.key}${$.active?" · 已敬畏":""}"></span>`)}
+  </div>`}export function infoLine(e,a,t=""){return s`<div class="info-line">
+    <span class="info-line__label">${t?i(t,{size:15}):""}${e}</span>
+    <span class="info-line__value">${a||"—"}</span>
+  </div>`}export function tag(e,a=""){return s`<span class="tag ${a?`tag--${a}`:""}">${e}</span>`}export function modalShell({title:e="",body:a,footer:t="",wide:n=!1,className:l=""}){return s`<div class="modal-backdrop" data-modal-backdrop>
+    <section class="modal ${n?"modal--wide":""} ${l}" role="dialog" aria-modal="true" aria-label="${e||"对话框"}">
       <header class="modal__head">
-        <h2>${title}</h2>
-        <button class="icon-btn modal__close" type="button" data-modal-close aria-label="关闭">${icon('x', { size: 18 })}</button>
+        <h2>${e}</h2>
+        <button class="icon-btn modal__close" type="button" data-modal-close aria-label="关闭">${i("x",{size:18})}</button>
       </header>
-      <div class="modal__body">${body}</div>
-      ${footer ? html`<footer class="modal__foot">${footer}</footer>` : ''}
+      <div class="modal__body">${a}</div>
+      ${t?s`<footer class="modal__foot">${t}</footer>`:""}
     </section>
-  </div>`;
-}
-
-let activeModal = null;
-
-export function openModal({ title = '', body, footer = '', wide = false, onMount, onClose, dismissible = true }) {
-  if (activeModal) activeModal.close(true);
-  const root = document.getElementById('modal-root');
-  root.innerHTML = modalShell({ title, body, footer, wide }).value;
-  const backdrop = root.firstElementChild;
-  const panel = backdrop.querySelector('.modal');
-  let closed = false;
-  const close = (immediate = false) => {
-    if (closed) return;
-    closed = true;
-    activeModal = null;
-    document.body.classList.remove('modal-open');
-    if (immediate) {
-      root.innerHTML = '';
-      if (onClose) onClose();
-      return;
-    }
-    backdrop.classList.add('is-closing');
-    setTimeout(() => {
-      root.innerHTML = '';
-      if (onClose) onClose();
-    }, 180);
-  };
-  activeModal = { close };
-  requestAnimationFrame(() => backdrop.classList.add('is-open'));
-  document.body.classList.add('modal-open');
-  if (dismissible) {
-    backdrop.addEventListener('click', (event) => {
-      if (event.target === backdrop) close();
-    });
-    panel.querySelectorAll('[data-modal-close]').forEach((button) => {
-      button.addEventListener('click', () => close());
-    });
-  } else {
-    panel.querySelectorAll('[data-modal-close]').forEach((button) => button.remove());
-  }
-  const keyHandler = (event) => {
-    if (event.key === 'Escape') {
-      close();
-      document.removeEventListener('keydown', keyHandler);
-    }
-  };
-  document.addEventListener('keydown', keyHandler);
-  onMount?.(panel, close);
-  setTimeout(() => {
-    const focusable = panel.querySelector('input:not([type=hidden]), textarea, select, button');
-    focusable?.focus({ preventScroll: true });
-  }, 120);
-  return { close, panel };
-}
-
-export function confirmDialog({
-  title = '确认操作',
-  message = '',
-  confirmText = '确认',
-  cancelText = '取消',
-  danger = false,
-} = {}) {
-  return new Promise((resolve) => {
-    let settled = false;
-    const finish = (value) => {
-      if (settled) return;
-      settled = true;
-      resolve(value);
-    };
-    openModal({
-      title,
-      body: html`<p class="confirm-text">${message}</p>`,
-      footer: html`<button class="btn btn--ghost" type="button" data-cancel>${cancelText}</button>
-        <button class="btn ${danger ? 'btn--danger' : 'btn--primary'}" type="button" data-confirm>${confirmText}</button>`,
-      onMount(panel, close) {
-        panel.querySelector('[data-cancel]')?.addEventListener('click', () => {
-          finish(false);
-          close();
-        });
-        panel.querySelector('[data-confirm]')?.addEventListener('click', () => {
-          finish(true);
-          close();
-        });
-      },
-      onClose: () => finish(false),
-    });
-  });
-}
-
-export function openLightbox(images, start = 0) {
-  const list = images.filter(Boolean);
-  if (!list.length) return;
-  let index = Math.max(0, Math.min(start, list.length - 1));
-  const root = document.getElementById('modal-root');
-  root.innerHTML = `<div class="lightbox" role="dialog" aria-modal="true" aria-label="查看图片">
-    <button class="lightbox__close" type="button" aria-label="关闭">${icon('x', { size: 22 }).value}</button>
-    ${list.length > 1 ? `<button class="lightbox__prev" type="button" aria-label="上一张">${icon('chevron-left', { size: 26 }).value}</button>` : ''}
+  </div>`}let _=null;export function openModal({title:e="",body:a,footer:t="",wide:n=!1,onMount:l,onClose:r,dismissible:d=!0}){_&&_.close(!0);const c=document.getElementById("modal-root");c.innerHTML=modalShell({title:e,body:a,footer:t,wide:n}).value;const o=c.firstElementChild,p=o.querySelector(".modal");let $=!1;const b=(u=!1)=>{if(!$){if($=!0,_=null,document.body.classList.remove("modal-open"),u){c.innerHTML="",r&&r();return}o.classList.add("is-closing"),setTimeout(()=>{c.innerHTML="",r&&r()},180)}};_={close:b},requestAnimationFrame(()=>o.classList.add("is-open")),document.body.classList.add("modal-open"),d?(o.addEventListener("click",u=>{u.target===o&&b()}),p.querySelectorAll("[data-modal-close]").forEach(u=>{u.addEventListener("click",()=>b())})):p.querySelectorAll("[data-modal-close]").forEach(u=>u.remove());const g=u=>{u.key==="Escape"&&(b(),document.removeEventListener("keydown",g))};return document.addEventListener("keydown",g),l?.(p,b),setTimeout(()=>{p.querySelector("input:not([type=hidden]), textarea, select, button")?.focus({preventScroll:!0})},120),{close:b,panel:p}}export function confirmDialog({title:e="确认操作",message:a="",confirmText:t="确认",cancelText:n="取消",danger:l=!1}={}){return new Promise(r=>{let d=!1;const c=o=>{d||(d=!0,r(o))};openModal({title:e,body:s`<p class="confirm-text">${a}</p>`,footer:s`<button class="btn btn--ghost" type="button" data-cancel>${n}</button>
+        <button class="btn ${l?"btn--danger":"btn--primary"}" type="button" data-confirm>${t}</button>`,onMount(o,p){o.querySelector("[data-cancel]")?.addEventListener("click",()=>{c(!1),p()}),o.querySelector("[data-confirm]")?.addEventListener("click",()=>{c(!0),p()})},onClose:()=>c(!1)})})}export function openLightbox(e,a=0){const t=e.filter(Boolean);if(!t.length)return;let n=Math.max(0,Math.min(a,t.length-1));const l=document.getElementById("modal-root");l.innerHTML=`<div class="lightbox" role="dialog" aria-modal="true" aria-label="查看图片">
+    <button class="lightbox__close" type="button" aria-label="关闭">${i("x",{size:22}).value}</button>
+    ${t.length>1?`<button class="lightbox__prev" type="button" aria-label="上一张">${i("chevron-left",{size:26}).value}</button>`:""}
     <figure class="lightbox__figure"><img alt="敬畏图片" /><figcaption></figcaption></figure>
-    ${list.length > 1 ? `<button class="lightbox__next" type="button" aria-label="下一张">${icon('chevron-right', { size: 26 }).value}</button>` : ''}
-  </div>`;
-  const overlay = root.firstElementChild;
-  const img = overlay.querySelector('img');
-  const caption = overlay.querySelector('figcaption');
-  const render = () => {
-    img.src = list[index];
-    caption.textContent = list.length > 1 ? `${index + 1} / ${list.length}` : '';
-  };
-  const close = () => {
-    overlay.remove();
-    document.body.classList.remove('modal-open');
-    document.removeEventListener('keydown', keyHandler);
-  };
-  const next = () => {
-    index = (index + 1) % list.length;
-    render();
-  };
-  const prev = () => {
-    index = (index - 1 + list.length) % list.length;
-    render();
-  };
-  const keyHandler = (event) => {
-    if (event.key === 'Escape') close();
-    if (event.key === 'ArrowRight') next();
-    if (event.key === 'ArrowLeft') prev();
-  };
-  overlay.querySelector('.lightbox__close').addEventListener('click', close);
-  overlay.querySelector('.lightbox__next')?.addEventListener('click', next);
-  overlay.querySelector('.lightbox__prev')?.addEventListener('click', prev);
-  overlay.addEventListener('click', (event) => {
-    if (event.target === overlay) close();
-  });
-  document.addEventListener('keydown', keyHandler);
-  document.body.classList.add('modal-open');
-  render();
-  requestAnimationFrame(() => overlay.classList.add('is-open'));
-}
-
-export function shimmerLine(width = '100%') {
-  return html`<span class="shimmer-line" style="width:${width}"></span>`;
-}
-
-export function formatJoined(value) {
-  return fmtDate(value, { year: 'numeric', month: 'long' });
-}
-
-export function miniMeta(user) {
-  return html`<span class="mini-meta">${roleName(user.role)} · ${timeAgo(user.createdAt)}加入</span>`;
-}
-
-export function chip(label, { active = false, href = '', count = '', iconName = '' } = {}) {
-  const content = html`${iconName ? icon(iconName, { size: 14 }) : ''}<span>${label}</span>${count ? html`<em>${count}</em>` : ''}`;
-  if (href) return html`<a class="chip ${active ? 'is-active' : ''}" href="${href}">${content}</a>`;
-  return html`<button class="chip ${active ? 'is-active' : ''}" type="button">${content}</button>`;
-}
-
-export { raw, roleName };
+    ${t.length>1?`<button class="lightbox__next" type="button" aria-label="下一张">${i("chevron-right",{size:26}).value}</button>`:""}
+  </div>`;const r=l.firstElementChild,d=r.querySelector("img"),c=r.querySelector("figcaption"),o=()=>{d.src=t[n],c.textContent=t.length>1?`${n+1} / ${t.length}`:""},p=()=>{r.remove(),document.body.classList.remove("modal-open"),document.removeEventListener("keydown",g)},$=()=>{n=(n+1)%t.length,o()},b=()=>{n=(n-1+t.length)%t.length,o()},g=u=>{u.key==="Escape"&&p(),u.key==="ArrowRight"&&$(),u.key==="ArrowLeft"&&b()};r.querySelector(".lightbox__close").addEventListener("click",p),r.querySelector(".lightbox__next")?.addEventListener("click",$),r.querySelector(".lightbox__prev")?.addEventListener("click",b),r.addEventListener("click",u=>{u.target===r&&p()}),document.addEventListener("keydown",g),document.body.classList.add("modal-open"),o(),requestAnimationFrame(()=>r.classList.add("is-open"))}export function shimmerLine(e="100%"){return s`<span class="shimmer-line" style="width:${e}"></span>`}export function chip(e,{active:a=!1,href:t="",count:n="",iconName:l=""}={}){const r=s`${l?i(l,{size:14}):""}<span>${e}</span>${n?s`<em>${n}</em>`:""}`;return t?s`<a class="chip ${a?"is-active":""}" href="${t}">${r}</a>`:s`<button class="chip ${a?"is-active":""}" type="button">${r}</button>`}export{j as raw,x as roleName};
